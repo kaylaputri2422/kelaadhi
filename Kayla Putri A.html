@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Data Diri</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #00c6ff, #0072ff); /* biru laut gradasi */
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0072ff;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #0072ff;
+      box-shadow: 0 0 5px rgba(0,114,255,0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0072ff;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #005fcc;
+    }
+
+    /* Bagian hasil */
+    #hasil {
+      margin-top: 25px;
+      display: none;
+    }
+
+    #hasil h3 {
+      color: #0072ff;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #f8fcff;
+    }
+
+    table th, table td {
+      border: 1px solid #d6eaff;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    table th {
+      background: #0072ff;
+      color: white;
+      width: 40%;
+    }
+
+    table tr:nth-child(even) {
+      background: #e6f3ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Form Pendaftaran Pasien</h2>
+    <form id="formSaya">
+      <div class="form-group">
+        <label for="nama">Nama Lengkap Pasien:</label>
+        <input type="text" id="nama" name="nama" placeholder="*Kayla Putri Aurellia" required>
+      </div>
+
+      <div class="form-group">
+        <label for="tempat_tanggal_lahir">Tempat & Tanggal Lahir:</label>
+        <input type="text" id="tempat_tanggal_lahir" name="tempat_tanggal_lahir" placeholder="*Jakarta, 24 Juni 2008" required>
+      </div>
+
+      <div class="form-group">
+        <label for="umur">Umur Pasien:</label>
+        <input type="number" id="umur" name="umur" placeholder="*17" min="1" max="70" required> Tahun
+      </div>
+
+      <div class="form-group">
+        <label for="alamat">Alamat:</label>
+        <textarea id="alamat" name="alamat" placeholder="*Jl. Malaka Jaya" required></textarea>
+      </div>
+
+      <!-- Gejala Penyakit -->
+      <div class="form-group">
+        <label for="gejala">Gejala Penyakit:</label>
+        <textarea id="gejala" name="gejala" placeholder="*Demam, batuk, pusing" required></textarea>
+      </div>
+
+      <!-- Nomor Antrian -->
+      <div class="form-group">
+        <label for="antrian">Nomor Antrian:</label>
+        <input type="number" id="antrian" name="antrian" placeholder="*Contoh: 12" required>
+      </div>
+
+      <!-- Jenis Kelamin -->
+      <div class="form-group">
+        <label for="jk">Jenis Kelamin:</label>
+        <select id="jk" name="jk" required>
+          <option value="">-- Pilih --</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+
+      <!-- No. Telepon -->
+      <div class="form-group">
+        <label for="telepon">No. Telepon:</label>
+        <input type="text" id="telepon" name="telepon" placeholder="*08xxxxxxxxxx" required>
+      </div>
+
+      <div>
+        <button type="submit">Kirim</button>
+      </div>
+    </form>
+
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    var yakin = confirm("Apakah Kamu Yakin Ingin Membuka Form di Page Ini?");
+    if (yakin) {
+      alert('Selamat Membuat Form Sendiri');
+    } else {
+      window.location = "https://www.detik.com"
+    }
+    
+    const form = document.getElementById("formSaya");
+    const hasilDiv = document.getElementById("hasil");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      
+      const nama = document.getElementById("nama").value;
+      const ttl = document.getElementById("tempat_tanggal_lahir").value;
+      const umur = document.getElementById("umur").value;
+      const alamat = document.getElementById("alamat").value;
+      const gejala = document.getElementById("gejala").value;
+      const antrian = document.getElementById("antrian").value;
+      const jk = document.getElementById("jk").value;
+      const telepon = document.getElementById("telepon").value;
+      
+      hasilDiv.innerHTML = `
+        <h3>Data Telah di Isi :</h3>
+        <table>
+          <tr><th>Nama Lengkap Pasien</th><td>${nama}</td></tr>
+          <tr><th>Tempat & Tanggal Lahir</th><td>${ttl}</td></tr>
+          <tr><th>Umur Pasien</th><td>${umur} Tahun</td></tr>
+          <tr><th>Alamat</th><td>${alamat}</td></tr>
+          <tr><th>Gejala Penyakit</th><td>${gejala}</td></tr>
+          <tr><th>Nomor Antrian</th><td>${antrian}</td></tr>
+          <tr><th>Jenis Kelamin</th><td>${jk}</td></tr>
+          <tr><th>No. Telepon</th><td>${telepon}</td></tr>
+        </table>
+      `;
+
+      hasilDiv.style.display = "block";
+    });
+  </script>
+</body>
+</html>
